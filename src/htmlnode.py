@@ -21,6 +21,8 @@ class LeafNode(HTMLNode):
         super().__init__(tag, value, None, props)
         
     def to_html(self) -> str:
+        if self.tag == "img":
+            return f"<img{self.props_to_html()}>"
         if self.value is None:
             raise ValueError("LeafNode must have a value to convert to HTML")
         if self.tag is None:
